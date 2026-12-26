@@ -60,6 +60,9 @@ flowchart LR
 2. **Gateway Fee & Settlement Variance Audits**: Enforce automated contract-rate assertions (`gateway_fee_pct = 2.0%`, `amount_tolerance = \$0.50`) on **Razorpay UPI** and **Stripe Credit Card** batches to recover **\$57,764.16** in `Amount Discrepancy` leakage.
 3. **Idempotency Keys for Duplicate Prevention**: Require deterministic `txn_id` idempotency enforcement at the gateway ingestion layer to eliminate the **571** duplicate charge anomalies (**\$75,576.33** exposure).
 
+## Live Demo
+https://fin-recon-analytics.streamlit.app/
+
 ---
 
 ## Quickstart
