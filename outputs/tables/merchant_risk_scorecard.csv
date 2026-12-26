@@ -1,0 +1,26 @@
+merchant_id,merchant_name,merchant_category,total_transactions,matched_transactions,exception_count,sla_breach_count,avg_settlement_lag_days,total_volume_usd,total_amount_at_risk,reconciliation_rate_pct,exception_rate_pct,sla_breach_rate_pct,risk_tier
+MERCH_019,MetroRail Bookings,Travel,2056,1900,156,85,1.71,267141.47,18898.5,92.41,7.59,4.13,High Risk
+MERCH_012,HomeCraft Furnishings,Retail,1970,1827,143,66,1.69,258958.09,18186.15,92.74,7.26,3.35,High Risk
+MERCH_003,Skyline Travels,Travel,2053,1902,151,76,1.73,266221.53,18031.42,92.64,7.36,3.7,High Risk
+MERCH_014,VitaPlus Pharmacy,Healthcare,2049,1907,142,79,1.72,269103.66,17561.96,93.07,6.93,3.86,High Risk
+MERCH_020,LuxeBeauty Store,Retail,2031,1891,140,90,1.71,264954.9,16615.68,93.11,6.89,4.43,High Risk
+MERCH_018,DataVault Analytics,SaaS,2012,1871,141,80,1.71,258303.56,16612.79,92.99,7.01,3.98,High Risk
+MERCH_004,FreshMart Grocers,Retail,1943,1793,150,64,1.68,248773.29,16512.05,92.28,7.72,3.29,High Risk
+MERCH_009,UrbanStyle Apparel,E-Commerce,2037,1908,129,84,1.74,268141.39,16353.62,93.67,6.33,4.12,Medium Risk
+MERCH_021,GourmetBox Delivery,Food & Beverage,1991,1868,123,80,1.72,251139.94,16180.14,93.82,6.18,4.02,Medium Risk
+MERCH_022,TeleHealth Connect,Healthcare,1994,1850,144,67,1.67,259295.05,16173.64,92.78,7.22,3.36,Medium Risk
+MERCH_006,MedCare Diagnostics,Healthcare,1985,1850,135,84,1.75,254548.57,16132.49,93.2,6.8,4.23,Medium Risk
+MERCH_007,SkillForge Academy,EdTech,2017,1867,150,76,1.7,266702.4,15991.63,92.56,7.44,3.77,High Risk
+MERCH_011,Voyager Hotels,Travel,2035,1894,141,86,1.7,260025.24,15857.79,93.07,6.93,4.23,Medium Risk
+MERCH_025,PrimeBooks Online,E-Commerce,1984,1846,138,72,1.69,270996.36,15744.37,93.04,6.96,3.63,Medium Risk
+MERCH_002,Nimbus Cloud SaaS,SaaS,1979,1857,122,87,1.72,247552.24,15569.47,93.84,6.16,4.4,Medium Risk
+MERCH_001,Apex Electronics,E-Commerce,1991,1853,138,70,1.69,259277.27,15472.28,93.07,6.93,3.52,Medium Risk
+MERCH_023,LangBridge Tutors,EdTech,2026,1891,135,88,1.71,267497.46,15062.04,93.34,6.66,4.34,Low Risk
+MERCH_016,ArenaVR,Gaming,2020,1865,155,85,1.72,272767.18,14874.64,92.33,7.67,4.21,High Risk
+MERCH_015,CodeCamp Pro,EdTech,1898,1758,140,84,1.7,242883.02,14716.97,92.62,7.38,4.43,High Risk
+MERCH_005,BistroExpress,Food & Beverage,1993,1874,119,68,1.67,260219.7,14213.66,94.03,5.97,3.41,Low Risk
+MERCH_017,SwiftGadgets,E-Commerce,2034,1898,136,100,1.74,259541.39,14000.3,93.31,6.69,4.92,Low Risk
+MERCH_010,PulseStream Media,SaaS,1965,1849,116,68,1.66,264909.56,13827.9,94.1,5.9,3.46,Low Risk
+MERCH_008,PixelQuest Games,Gaming,2010,1877,133,68,1.65,255240.77,13416.65,93.38,6.62,3.38,Low Risk
+MERCH_024,EsportsHub,Gaming,1954,1840,114,62,1.67,252033.12,13079.73,94.17,5.83,3.17,Low Risk
+MERCH_013,Roast & Co. Coffee,Food & Beverage,1973,1857,116,67,1.67,253377.2,10886.71,94.12,5.88,3.4,Low Risk

@@ -1,0 +1,11 @@
+num_transactions: 50000
+random_seed: 42
+amount_tolerance: 0.50
+sla_days_threshold: 2
+gateway_fee_pct: 0.02
+anomaly_rates:
+  missing_in_gateway: 0.015
+  missing_in_bank: 0.025
+  amount_mismatch: 0.018
+  duplicate_entries: 0.012
+  sla_breach: 0.04

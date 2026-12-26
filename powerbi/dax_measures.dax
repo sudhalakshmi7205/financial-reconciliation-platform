@@ -1,0 +1,153 @@
+// ============================================================================
+// DAX Measures for Financial Transaction Reconciliation & Settlement Analytics
+// Model Tables: fact_reconciliation, dim_merchant, dim_date
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Display Folder: 01_Recon_KPIs
+// ----------------------------------------------------------------------------
+
+Total Transactions =
+COUNTROWS ( fact_reconciliation )
+
+Matched Transactions =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[recon_status] = "Matched"
+)
+
+Exception Transactions =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[recon_status] <> "Matched"
+)
+
+Reconciliation Rate % =
+DIVIDE ( [Matched Transactions], [Total Transactions], 0 )
+
+Exception Rate % =
+DIVIDE ( [Exception Transactions], [Total Transactions], 0 )
+
+Duplicate Transactions =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[recon_status] = "Duplicate Entry"
+)
+
+Amount Discrepancy Count =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[recon_status] = "Amount Discrepancy"
+)
+
+// ----------------------------------------------------------------------------
+// Display Folder: 02_Financial_Exposure
+// ----------------------------------------------------------------------------
+
+Total Gross Volume =
+SUM ( fact_reconciliation[gross_amount] )
+
+Total Gateway Fees =
+SUM ( fact_reconciliation[gateway_fee] )
+
+Total Expected Net =
+SUM ( fact_reconciliation[expected_net_amount] )
+
+Total Settled Amount =
+SUM ( fact_reconciliation[settled_amount] )
+
+Total Amount at Risk =
+SUM ( fact_reconciliation[amount_at_risk] )
+
+Exposure % of Volume =
+DIVIDE ( [Total Amount at Risk], [Total Gross Volume], 0 )
+
+Unsettled Funds ($) =
+CALCULATE (
+    SUM ( fact_reconciliation[amount_at_risk] ),
+    fact_reconciliation[recon_status] IN { "Missing in Bank (Unsettled)", "Missing in Gateway" }
+)
+
+Discrepancy Exposure ($) =
+CALCULATE (
+    SUM ( fact_reconciliation[amount_at_risk] ),
+    fact_reconciliation[recon_status] = "Amount Discrepancy"
+)
+
+Duplicate Charge Exposure ($) =
+CALCULATE (
+    SUM ( fact_reconciliation[amount_at_risk] ),
+    fact_reconciliation[recon_status] = "Duplicate Entry"
+)
+
+// ----------------------------------------------------------------------------
+// Display Folder: 03_SLA_Aging
+// ----------------------------------------------------------------------------
+
+On-Time Settlements =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[sla_status] = "On-Time (<=2 Days)"
+)
+
+SLA Compliance % =
+DIVIDE ( [On-Time Settlements], [Total Transactions], 0 )
+
+Delayed Transactions (>2 Days) =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    LEFT ( fact_reconciliation[sla_status], 7 ) = "Delayed"
+)
+
+SLA Breach Rate % =
+DIVIDE ( [Delayed Transactions (>2 Days)], [Total Transactions], 0 )
+
+Unsettled Pending Count =
+CALCULATE (
+    COUNTROWS ( fact_reconciliation ),
+    fact_reconciliation[sla_status] = "Unsettled (Pending)"
+)
+
+Avg Settlement Lag (Days) =
+AVERAGE ( fact_reconciliation[settlement_lag_days] )
+
+// ----------------------------------------------------------------------------
+// Display Folder: 04_Time_Intelligence
+// ----------------------------------------------------------------------------
+
+Prev Month Exception Rate % =
+CALCULATE (
+    [Exception Rate %],
+    DATEADD ( dim_date[full_date], -1, MONTH )
+)
+
+MoM Exception Rate Change % =
+VAR CurrentRate = [Exception Rate %]
+VAR PrevRate = [Prev Month Exception Rate %]
+RETURN
+IF ( NOT ISBLANK ( PrevRate ), CurrentRate - PrevRate, BLANK () )
+
+Prev Month Amount at Risk =
+CALCULATE (
+    [Total Amount at Risk],
+    DATEADD ( dim_date[full_date], -1, MONTH )
+)
+
+MoM Exposure Change % =
+DIVIDE (
+    [Total Amount at Risk] - [Prev Month Amount at Risk],
+    [Prev Month Amount at Risk],
+    BLANK ()
+)
+
+Rolling 7D Reconciliation Rate % =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY ),
+    [Reconciliation Rate %]
+)
+
+Rolling 7D Exposure ($) =
+CALCULATE (
+    [Total Amount at Risk],
+    DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY )
+)

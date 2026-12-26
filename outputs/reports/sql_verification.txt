@@ -1,0 +1,165 @@
+SQL WAREHOUSE VERIFICATION REPORT
+Database: C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\warehouse\recon_dw.db
+Tables: dim_merchant=25, dim_date=180, fact_reconciliation=50000
+================================================================================
+
+[Q1] Overall Reconciliation Rate %, Exception Breakdown, and Financial Exposure ($) (5 rows)
+--------------------------------------------------------------------------------
+               recon_status  txn_count  pct_of_txns  gross_volume_usd  exposure_usd  pct_of_exposure
+                    Matched      46593        93.19        6055917.20          0.00             0.00
+Missing in Bank (Unsettled)       1231         2.46         160386.70     157182.59            40.31
+         Amount Discrepancy        855         1.71         108585.24      57764.16            14.81
+         Missing in Gateway        750         1.50          99449.50      99449.50            25.50
+            Duplicate Entry        571         1.14          75265.72      75576.33            19.38
+
+[Q2] Top 10 Highest-Risk Merchants ranked by amount_at_risk (DENSE_RANK) (10 rows)
+--------------------------------------------------------------------------------
+ risk_rank merchant_id         merchant_name merchant_category   risk_tier  total_txns  exception_count  exception_rate_pct  total_volume_usd  total_amount_at_risk
+         1   MERCH_019    MetroRail Bookings            Travel   High Risk        2056              156                7.59         267141.47              18898.50
+         2   MERCH_012 HomeCraft Furnishings            Retail   High Risk        1970              143                7.26         258958.09              18186.15
+         3   MERCH_003       Skyline Travels            Travel   High Risk        2053              151                7.36         266221.53              18031.42
+         4   MERCH_014     VitaPlus Pharmacy        Healthcare   High Risk        2049              142                6.93         269103.66              17561.96
+         5   MERCH_020      LuxeBeauty Store            Retail   High Risk        2031              140                6.89         264954.90              16615.68
+         6   MERCH_018   DataVault Analytics              SaaS   High Risk        2012              141                7.01         258303.56              16612.79
+         7   MERCH_004     FreshMart Grocers            Retail   High Risk        1943              150                7.72         248773.29              16512.05
+         8   MERCH_009    UrbanStyle Apparel        E-Commerce Medium Risk        2037              129                6.33         268141.39              16353.62
+         9   MERCH_021   GourmetBox Delivery   Food & Beverage Medium Risk        1991              123                6.18         251139.94              16180.14
+        10   MERCH_022    TeleHealth Connect        Healthcare Medium Risk        1994              144                7.22         259295.05              16173.64
+
+[Q3] Gateway & Payment Method SLA Compliance % and Avg Settlement Lag (12 rows)
+--------------------------------------------------------------------------------
+gateway_name payment_method  total_txns  sla_compliance_pct  sla_breach_pct  avg_settlement_lag_days  total_exposure_usd
+      Stripe     Debit Card        3430               91.49            4.14                     1.71            27332.35
+    Razorpay     NetBanking        2639               91.59            3.68                     1.69            22477.14
+      Stripe     NetBanking        2294               91.59            4.27                     1.71            18273.16
+    Razorpay            UPI        6981               91.99            4.15                     1.71            50601.57
+      Stripe            UPI        6078               92.00            3.78                     1.70            49104.19
+        PayU            UPI        4341               92.05            4.15                     1.71            34881.56
+      Stripe    Credit Card        5643               92.27            3.70                     1.70            44288.73
+    Razorpay     Debit Card        3936               92.48            3.73                     1.69            28547.21
+        PayU    Credit Card        4059               92.49            3.50                     1.67            35930.65
+    Razorpay    Credit Card        6488               92.52            3.85                     1.70            47990.10
+        PayU     Debit Card        2482               92.63            3.63                     1.68            18068.85
+        PayU     NetBanking        1629               92.94            3.74                     1.70            12477.07
+
+[Q4] Rolling 7-day Moving Average of Reconciliation Rate % and Daily Exposure ($) (15 rows)
+--------------------------------------------------------------------------------
+ full_date  total_txns  daily_recon_rate_pct  rolling_7d_recon_rate_pct  daily_exposure_usd  rolling_7d_exposure_usd
+2026-12-25         310                 94.19                      93.89             1981.80                  1646.71
+2026-12-24         302                 91.06                      93.90             2665.88                  1720.33
+2026-12-23         287                 94.77                      94.30             2100.01                  1611.18
+2026-12-22         276                 94.57                      94.13             1009.88                  1587.11
+2026-12-21         245                 96.73                      93.84              418.25                  1733.56
+2026-12-20         297                 93.94                      93.63             1326.30                  1815.21
+2026-12-19         273                 91.94                      93.35             2024.84                  2048.12
+2026-12-18         298                 94.30                      93.78             2497.18                  2040.40
+2026-12-17         261                 93.87                      93.54             1901.83                  2082.74
+2026-12-16         294                 93.54                      93.18             1931.52                  2111.64
+2026-12-15         243                 92.59                      92.89             2034.98                  2238.81
+2026-12-14         294                 95.24                      92.61              989.79                  2371.40
+2026-12-13         298                 91.95                      92.36             2956.71                  2548.58
+2026-12-12         277                 94.95                      92.69             1970.80                  2358.60
+2026-12-11         300                 92.67                      92.64             2793.54                  2285.58
+
+[Q5] Month-over-Month (MoM) change in Exception Rate % using LAG() (7 rows)
+--------------------------------------------------------------------------------
+ year  month month_name  total_txns  exception_count  exception_rate_pct  prev_month_exception_rate_pct  mom_change_pp  monthly_exposure_usd
+ 2026      6       June         580               44                7.59                            NaN            NaN               4832.47
+ 2026      7       July        8634              596                6.90                           7.59          -0.69              70092.02
+ 2026      8     August        8676              591                6.81                           6.90          -0.09              68836.61
+ 2026      9  September        8245              544                6.60                           6.81          -0.21              63089.20
+ 2026     10    October        8614              626                7.27                           6.60           0.67              70146.99
+ 2026     11   November        8357              557                6.67                           7.27          -0.60              61834.15
+ 2026     12   December        6894              449                6.51                           6.67          -0.16              51141.14
+
+[Q6] Aging Bucket Financial Exposure Breakdown (Cumulative % of Exposure) (4 rows)
+--------------------------------------------------------------------------------
+        aging_bucket  txn_count  gross_volume_usd  exposure_usd  pct_of_exposure  cumulative_exposure_pct
+            0-2 Days      46083        5998001.91     128963.17            33.07                    33.07
+            3-5 Days        741          93424.16       1884.00             0.48                    33.55
+           6-10 Days       1195         148342.09       2493.32             0.64                    34.19
+10+ Days / Unsettled       1981         259836.20     256632.09            65.81                   100.00
+
+[Q7] Exception Root-Cause Matrix (Gateway x Recon Status) (12 rows)
+--------------------------------------------------------------------------------
+gateway_name                recon_status  exception_count  exposure_usd  rank_within_gateway
+        PayU Missing in Bank (Unsettled)              282      36608.86                    1
+        PayU          Amount Discrepancy              211      14058.63                    2
+        PayU          Missing in Gateway              193      28508.81                    3
+        PayU             Duplicate Entry              158      22181.83                    4
+    Razorpay Missing in Bank (Unsettled)              505      62085.93                    1
+    Razorpay          Amount Discrepancy              338      22809.59                    2
+    Razorpay          Missing in Gateway              273      37624.64                    3
+    Razorpay             Duplicate Entry              223      27095.86                    4
+      Stripe Missing in Bank (Unsettled)              444      58487.80                    1
+      Stripe          Amount Discrepancy              306      20895.94                    2
+      Stripe          Missing in Gateway              284      33316.05                    3
+      Stripe             Duplicate Entry              190      26298.64                    4
+
+[Q8] High-Value Unsettled Transactions (> $500) requiring immediate finance escalation (20 rows)
+--------------------------------------------------------------------------------
+    txn_id   txn_date         merchant_name gateway_name payment_method  gross_amount  amount_at_risk                recon_status          sla_status
+TXN_019771 2026-07-02   GourmetBox Delivery     Razorpay    Credit Card       1729.47         1729.47          Missing in Gateway Unsettled (Pending)
+TXN_018206 2026-08-04   MedCare Diagnostics         PayU     Debit Card       1457.83         1428.67 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_036457 2026-12-03        Voyager Hotels       Stripe     NetBanking       1372.50         1345.05 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_048957 2026-09-21       Skyline Travels     Razorpay    Credit Card       1184.39         1184.39          Missing in Gateway Unsettled (Pending)
+TXN_024445 2026-09-28         BistroExpress       Stripe    Credit Card       1086.38         1064.65 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_019652 2026-09-29     PrimeBooks Online         PayU    Credit Card       1040.45         1040.45          Missing in Gateway Unsettled (Pending)
+TXN_039133 2026-09-07    UrbanStyle Apparel         PayU            UPI        977.98          977.98          Missing in Gateway Unsettled (Pending)
+TXN_008545 2026-12-01       Skyline Travels       Stripe     Debit Card        961.47          942.24 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_000483 2026-08-13     Nimbus Cloud SaaS     Razorpay            UPI        906.02          906.02          Missing in Gateway Unsettled (Pending)
+TXN_012106 2026-07-05     LangBridge Tutors         PayU    Credit Card        812.44          812.44          Missing in Gateway Unsettled (Pending)
+TXN_030368 2026-08-27 HomeCraft Furnishings       Stripe    Credit Card        791.72          775.89 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_002343 2026-10-12      PixelQuest Games         PayU    Credit Card        791.68          775.85 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_034352 2026-07-30       Skyline Travels     Razorpay    Credit Card        771.18          771.18          Missing in Gateway Unsettled (Pending)
+TXN_040753 2026-11-03            EsportsHub       Stripe     NetBanking        753.78          738.70 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_040031 2026-08-24      LuxeBeauty Store         PayU            UPI        749.07          749.07          Missing in Gateway Unsettled (Pending)
+TXN_008336 2026-10-22    MetroRail Bookings       Stripe            UPI        736.87          722.13 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_041085 2026-08-07    MetroRail Bookings         PayU    Credit Card        707.97          693.81 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_007686 2026-07-06        Voyager Hotels         PayU    Credit Card        701.06          687.04 Missing in Bank (Unsettled) Unsettled (Pending)
+TXN_016805 2026-08-21      LuxeBeauty Store       Stripe     Debit Card        699.87          699.87          Missing in Gateway Unsettled (Pending)
+TXN_005390 2026-11-20   MedCare Diagnostics     Razorpay     Debit Card        678.42          678.42          Missing in Gateway Unsettled (Pending)
+
+================================================================================
+POWER BI SEMANTIC VIEWS VERIFICATION (TOP 5 ROWS)
+================================================================================
+
+[VIEW] vw_exec_recon_kpis
+--------------------------------------------------------------------------------
+ total_transactions  matched_transactions  exception_transactions  reconciliation_rate_pct  total_gross_volume_usd  total_settled_amount_usd  total_amount_at_risk_usd  sla_compliance_pct
+              50000                 46593                    3407                    93.19              6499604.36                6121194.44                 389972.58               92.17
+
+[VIEW] vw_merchant_scorecard
+--------------------------------------------------------------------------------
+merchant_id     merchant_name merchant_category   risk_tier  total_transactions  matched_transactions  exception_count  reconciliation_rate_pct  sla_breach_count  avg_settlement_lag_days  total_volume_usd  total_amount_at_risk
+  MERCH_001  Apex Electronics        E-Commerce Medium Risk                1991                  1853              138                    93.07                70                     1.69         259277.27              15472.28
+  MERCH_002 Nimbus Cloud SaaS              SaaS Medium Risk                1979                  1857              122                    93.84                87                     1.72         247552.24              15569.47
+  MERCH_003   Skyline Travels            Travel   High Risk                2053                  1902              151                    92.64                76                     1.73         266221.53              18031.42
+  MERCH_004 FreshMart Grocers            Retail   High Risk                1943                  1793              150                    92.28                64                     1.68         248773.29              16512.05
+  MERCH_005     BistroExpress   Food & Beverage    Low Risk                1993                  1874              119                    94.03                68                     1.67         260219.70              14213.66
+
+[VIEW] vw_gateway_sla
+--------------------------------------------------------------------------------
+gateway_name payment_method  total_transactions  reconciliation_rate_pct  sla_compliance_pct  sla_breach_count  unsettled_count  avg_settlement_lag_days  total_volume_usd  total_amount_at_risk
+        PayU    Credit Card                4059                    93.10               92.49               142              163                     1.67         530792.03              35930.65
+        PayU     Debit Card                2482                    93.39               92.63                90               93                     1.68         322718.10              18068.85
+        PayU     NetBanking                1629                    94.17               92.94                61               54                     1.70         221214.94              12477.07
+        PayU            UPI                4341                    92.97               92.05               180              165                     1.71         568705.35              34881.56
+    Razorpay    Credit Card                6488                    93.59               92.52               250              235                     1.70         844312.35              47990.10
+
+[VIEW] vw_aging_exposure
+--------------------------------------------------------------------------------
+        aging_bucket  transaction_count  pct_of_total  total_volume_usd  total_amount_at_risk
+            0-2 Days              46083         92.17        5998001.91             128963.17
+10+ Days / Unsettled               1981          3.96         259836.20             256632.09
+            3-5 Days                741          1.48          93424.16               1884.00
+           6-10 Days               1195          2.39         148342.09               2493.32
+
+[VIEW] vw_daily_trends
+--------------------------------------------------------------------------------
+  txn_date  year  month month_name  total_transactions  matched_count  exception_count  reconciliation_rate_pct  sla_breach_count  total_volume_usd  total_amount_at_risk
+2026-06-29  2026      6       June                 292            271               21                    92.81                 7          33778.98               1616.10
+2026-06-30  2026      6       June                 288            265               23                    92.01                11          40604.05               3216.37
+2026-07-01  2026      7       July                 281            259               22                    92.17                17          34908.96               2304.67
+2026-07-02  2026      7       July                 260            244               16                    93.85                10          35993.04               3828.21
+2026-07-03  2026      7       July                 290            271               19                    93.45                15          40908.66               2879.66

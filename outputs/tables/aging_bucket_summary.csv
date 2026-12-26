@@ -1,0 +1,5 @@
+aging_bucket,transaction_count,total_volume_usd,total_amount_at_risk,pct_of_total
+0-2 Days,46083,5998001.91,128963.17,92.17
+3-5 Days,741,93424.16,1884.0,1.48
+6-10 Days,1195,148342.09,2493.32,2.39
+10+ Days / Unsettled,1981,259836.2,256632.09,3.96

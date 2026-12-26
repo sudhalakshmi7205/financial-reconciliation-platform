@@ -1,0 +1,118 @@
+2026-12-26 17:06:05 | INFO     | data_generator | Loading configuration from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\config\config.yaml
+2026-12-26 17:06:05 | INFO     | data_generator | Generating 50000 merchant transactions (seed=42)...
+2026-12-26 17:06:05 | INFO     | data_generator | Generating payment gateway ledger with anomalies...
+2026-12-26 17:06:05 | INFO     | data_generator | Generating bank settlement ledger with SLA and variance anomalies...
+2026-12-26 17:06:06 | INFO     | data_generator | Saved ledgers -> merchant: 50000 rows | gateway: 49841 rows | bank: 48019 rows
+2026-12-26 17:06:06 | INFO     | data_generator | Data generation summary written to C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\reports\data_generation_summary.md
+2026-12-26 17:06:59 | INFO     | reconciler | Reading raw ledgers from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\raw
+2026-12-26 17:06:59 | INFO     | reconciler | Loaded rows -> merchant: 50000 | gateway: 49841 | bank: 48019
+2026-12-26 17:07:01 | INFO     | reconciler | Saved reconciled master -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv (50000 rows)
+2026-12-26 17:07:01 | INFO     | reconciler | Saved reconciliation exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\reconciliation_exceptions.csv (3407 rows)
+2026-12-26 17:07:01 | INFO     | reconciler | Saved duplicate exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\duplicate_exceptions.csv (1182 rows)
+2026-12-26 17:07:01 | INFO     | reconciler |   Status Amount Discrepancy           :    855
+2026-12-26 17:07:01 | INFO     | reconciler |   Status Duplicate Entry              :    571
+2026-12-26 17:07:01 | INFO     | reconciler |   Status Matched                      :  46593
+2026-12-26 17:07:01 | INFO     | reconciler |   Status Missing in Bank (Unsettled)  :   1231
+2026-12-26 17:07:01 | INFO     | reconciler |   Status Missing in Gateway           :    750
+2026-12-26 17:07:12 | INFO     | reconciler | Reading raw ledgers from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\raw
+2026-12-26 17:07:12 | INFO     | reconciler | Loaded rows -> merchant: 50000 | gateway: 49841 | bank: 48019
+2026-12-26 17:07:13 | INFO     | reconciler | Saved reconciled master -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv (50000 rows)
+2026-12-26 17:07:13 | INFO     | reconciler | Saved reconciliation exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\reconciliation_exceptions.csv (3407 rows)
+2026-12-26 17:07:13 | INFO     | reconciler | Saved duplicate exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\duplicate_exceptions.csv (1182 rows)
+2026-12-26 17:07:13 | INFO     | reconciler | Reconciliation Rate: 93.19% (46593 / 50000) | Total Volume: $6,499,604.36 | Total Exposure ($ at Risk): $389,972.58
+2026-12-26 17:07:13 | INFO     | reconciler |   Status Amount Discrepancy           :    855
+2026-12-26 17:07:13 | INFO     | reconciler |   Status Duplicate Entry              :    571
+2026-12-26 17:07:13 | INFO     | reconciler |   Status Matched                      :  46593
+2026-12-26 17:07:13 | INFO     | reconciler |   Status Missing in Bank (Unsettled)  :   1231
+2026-12-26 17:07:13 | INFO     | reconciler |   Status Missing in Gateway           :    750
+2026-12-26 17:08:04 | INFO     | sla_analytics | Loading reconciled master dataset from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv
+2026-12-26 17:08:05 | INFO     | sla_analytics | Enriched C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv with SLA & aging columns
+2026-12-26 17:08:05 | INFO     | sla_analytics | SLA breakdown: {'On-Time (<=2 Days)': 46083, 'Unsettled (Pending)': 1981, 'Delayed (SLA Breach >2 Days)': 1936}
+2026-12-26 17:08:05 | INFO     | sla_analytics | Risk tiers: {'High Risk': 10, 'Medium Risk': 8, 'Low Risk': 7}
+2026-12-26 17:08:05 | INFO     | sla_analytics | Exported tables -> merchant: 25 | gateway: 12 | aging: 4 | daily: 180
+2026-12-26 17:09:13 | INFO     | sql_builder | Reading processed datasets for warehouse load...
+2026-12-26 17:09:14 | INFO     | sql_builder | Initializing SQLite warehouse at C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\warehouse\recon_dw.db
+2026-12-26 17:09:15 | INFO     | sql_builder | Loaded warehouse tables -> dim_merchant: 25 | dim_date: 180 | fact_reconciliation: 50000
+2026-12-26 17:09:15 | INFO     | sql_builder | Executed ANALYZE and created Power BI semantic views.
+2026-12-26 17:09:15 | INFO     | sql_builder | Executed [Q1] Overall Reconciliation Rate %, Exception Breakdown, and Financial Exposure ($) -> 5 rows
+2026-12-26 17:09:15 | INFO     | sql_builder | Executed [Q2] Top 10 Highest-Risk Merchants ranked by amount_at_risk (DENSE_RANK) -> 10 rows
+2026-12-26 17:09:15 | INFO     | sql_builder | Executed [Q3] Gateway & Payment Method SLA Compliance % and Avg Settlement Lag -> 12 rows
+2026-12-26 17:09:15 | INFO     | sql_builder | Executed [Q4] Rolling 7-day Moving Average of Reconciliation Rate % and Daily Exposure ($) -> 15 rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Executed [Q5] Month-over-Month (MoM) change in Exception Rate % using LAG() -> 7 rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Executed [Q6] Aging Bucket Financial Exposure Breakdown (Cumulative % of Exposure) -> 4 rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Executed [Q7] Exception Root-Cause Matrix (Gateway x Recon Status) -> 12 rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Executed [Q8] High-Value Unsettled Transactions (> $500) requiring immediate finance escalation -> 20 rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Verified view vw_exec_recon_kpis -> 1 sample rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Verified view vw_merchant_scorecard -> 5 sample rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Verified view vw_gateway_sla -> 5 sample rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Verified view vw_aging_exposure -> 4 sample rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Verified view vw_daily_trends -> 5 sample rows
+2026-12-26 17:09:16 | INFO     | sql_builder | Saved SQL verification output to C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\reports\sql_verification.txt
+2026-12-26 17:11:00 | INFO     | visuals | Loading reconciled master and summary tables for visualization...
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\01_recon_status_breakdown.png
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\02_daily_recon_rate_trend.png
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\03_gateway_sla_comparison.png
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\04_aging_bucket_exposure.png
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\05_merchant_risk_heatmap.png
+2026-12-26 17:11:04 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\06_payment_method_discrepancies.png
+2026-12-26 17:13:35 | INFO     | run_pipeline | Starting end-to-end Financial Reconciliation & Settlement Analytics Pipeline...
+2026-12-26 17:13:35 | INFO     | run_pipeline | Running stage: 1. Data Generation
+2026-12-26 17:13:35 | INFO     | data_generator | Loading configuration from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\config\config.yaml
+2026-12-26 17:13:35 | INFO     | data_generator | Generating 50000 merchant transactions (seed=42)...
+2026-12-26 17:13:35 | INFO     | data_generator | Generating payment gateway ledger with anomalies...
+2026-12-26 17:13:35 | INFO     | data_generator | Generating bank settlement ledger with SLA and variance anomalies...
+2026-12-26 17:13:36 | INFO     | data_generator | Saved ledgers -> merchant: 50000 rows | gateway: 49841 rows | bank: 48019 rows
+2026-12-26 17:13:36 | INFO     | data_generator | Data generation summary written to C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\reports\data_generation_summary.md
+2026-12-26 17:13:36 | INFO     | run_pipeline | Completed 1. Data Generation in 1.29s
+2026-12-26 17:13:36 | INFO     | run_pipeline | Running stage: 2. Three-Way Reconciliation
+2026-12-26 17:13:36 | INFO     | reconciler | Reading raw ledgers from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\raw
+2026-12-26 17:13:37 | INFO     | reconciler | Loaded rows -> merchant: 50000 | gateway: 49841 | bank: 48019
+2026-12-26 17:13:38 | INFO     | reconciler | Saved reconciled master -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv (50000 rows)
+2026-12-26 17:13:38 | INFO     | reconciler | Saved reconciliation exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\reconciliation_exceptions.csv (3407 rows)
+2026-12-26 17:13:38 | INFO     | reconciler | Saved duplicate exceptions -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\tables\duplicate_exceptions.csv (1182 rows)
+2026-12-26 17:13:38 | INFO     | reconciler | Reconciliation Rate: 93.19% (46593 / 50000) | Total Volume: $6,499,604.36 | Total Exposure ($ at Risk): $389,972.58
+2026-12-26 17:13:38 | INFO     | reconciler |   Status Amount Discrepancy           :    855
+2026-12-26 17:13:38 | INFO     | reconciler |   Status Duplicate Entry              :    571
+2026-12-26 17:13:38 | INFO     | reconciler |   Status Matched                      :  46593
+2026-12-26 17:13:38 | INFO     | reconciler |   Status Missing in Bank (Unsettled)  :   1231
+2026-12-26 17:13:38 | INFO     | reconciler |   Status Missing in Gateway           :    750
+2026-12-26 17:13:38 | INFO     | run_pipeline | Completed 2. Three-Way Reconciliation in 1.51s
+2026-12-26 17:13:38 | INFO     | run_pipeline | Running stage: 3. SLA & Risk Analytics
+2026-12-26 17:13:38 | INFO     | sla_analytics | Loading reconciled master dataset from C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv
+2026-12-26 17:13:39 | INFO     | sla_analytics | Enriched C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\processed\reconciled_master.csv with SLA & aging columns
+2026-12-26 17:13:39 | INFO     | sla_analytics | SLA breakdown: {'On-Time (<=2 Days)': 46083, 'Unsettled (Pending)': 1981, 'Delayed (SLA Breach >2 Days)': 1936}
+2026-12-26 17:13:39 | INFO     | sla_analytics | Risk tiers: {'High Risk': 10, 'Medium Risk': 8, 'Low Risk': 7}
+2026-12-26 17:13:39 | INFO     | sla_analytics | Exported tables -> merchant: 25 | gateway: 12 | aging: 4 | daily: 180
+2026-12-26 17:13:39 | INFO     | run_pipeline | Completed 3. SLA & Risk Analytics in 1.17s
+2026-12-26 17:13:39 | INFO     | run_pipeline | Running stage: 4. SQLite Warehouse & Views
+2026-12-26 17:13:39 | INFO     | sql_builder | Reading processed datasets for warehouse load...
+2026-12-26 17:13:39 | INFO     | sql_builder | Initializing SQLite warehouse at C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\data\warehouse\recon_dw.db
+2026-12-26 17:13:40 | INFO     | sql_builder | Loaded warehouse tables -> dim_merchant: 25 | dim_date: 180 | fact_reconciliation: 50000
+2026-12-26 17:13:40 | INFO     | sql_builder | Executed ANALYZE and created Power BI semantic views.
+2026-12-26 17:13:40 | INFO     | sql_builder | Executed [Q1] Overall Reconciliation Rate %, Exception Breakdown, and Financial Exposure ($) -> 5 rows
+2026-12-26 17:13:40 | INFO     | sql_builder | Executed [Q2] Top 10 Highest-Risk Merchants ranked by amount_at_risk (DENSE_RANK) -> 10 rows
+2026-12-26 17:13:40 | INFO     | sql_builder | Executed [Q3] Gateway & Payment Method SLA Compliance % and Avg Settlement Lag -> 12 rows
+2026-12-26 17:13:40 | INFO     | sql_builder | Executed [Q4] Rolling 7-day Moving Average of Reconciliation Rate % and Daily Exposure ($) -> 15 rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Executed [Q5] Month-over-Month (MoM) change in Exception Rate % using LAG() -> 7 rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Executed [Q6] Aging Bucket Financial Exposure Breakdown (Cumulative % of Exposure) -> 4 rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Executed [Q7] Exception Root-Cause Matrix (Gateway x Recon Status) -> 12 rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Executed [Q8] High-Value Unsettled Transactions (> $500) requiring immediate finance escalation -> 20 rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Verified view vw_exec_recon_kpis -> 1 sample rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Verified view vw_merchant_scorecard -> 5 sample rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Verified view vw_gateway_sla -> 5 sample rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Verified view vw_aging_exposure -> 4 sample rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Verified view vw_daily_trends -> 5 sample rows
+2026-12-26 17:13:41 | INFO     | sql_builder | Saved SQL verification output to C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\reports\sql_verification.txt
+2026-12-26 17:13:41 | INFO     | run_pipeline | Completed 4. SQLite Warehouse & Views in 2.38s
+2026-12-26 17:13:41 | INFO     | run_pipeline | Running stage: 5. Executive Visualizations
+2026-12-26 17:13:41 | INFO     | visuals | Loading reconciled master and summary tables for visualization...
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\01_recon_status_breakdown.png
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\02_daily_recon_rate_trend.png
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\03_gateway_sla_comparison.png
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\04_aging_bucket_exposure.png
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\05_merchant_risk_heatmap.png
+2026-12-26 17:13:45 | INFO     | visuals | Generated chart -> C:\Users\sudha\Downloads\Financial Transaction Reconciliation & Settlement Analytics Platform\outputs\charts\06_payment_method_discrepancies.png
+2026-12-26 17:13:45 | INFO     | run_pipeline | Completed 5. Executive Visualizations in 3.22s
+2026-12-26 17:13:45 | INFO     | run_pipeline | Running stage: 6. Automated Pytest Suite
+2026-12-26 17:13:46 | INFO     | run_pipeline | Completed 6. Automated Pytest Suite in 1.76s (exit_code=0)
+2026-12-26 17:13:46 | INFO     | run_pipeline | Full pipeline finished in 11.34s
